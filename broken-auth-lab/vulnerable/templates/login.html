@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Login - Broken Auth Lab{% endblock %}
+
+{% block content %}
+<div class="content-block pearl-glow" style="max-width: 500px; margin: 4rem auto;">
+    <h1> Login</h1>
+    <p style="text-align: center; margin-bottom: 2rem; color: #C4ABF5;">
+        Enter the mystical realm of the Broken Authentication Lab
+    </p>
+    
+    <form method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: #DFAE6A; font-weight: 600;">
+                👤 Username
+            </label>
+            <input name="username" placeholder="Enter your username" required style="width: 100%;">
+        </div>
+        
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: #DFAE6A; font-weight: 600;">
+                🔒 Password
+            </label>
+            <input name="password" type="password" placeholder="Enter your password" required style="width: 100%;">
+        </div>
+        
+        <button type="submit" class="btn" style="margin-top: 1rem; font-size: 1.1rem;">
+            Enter here
+        </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(164, 73, 229, 0.3);">
+        <a href="{{ url_for('forgot_password') }}" style="color: #8CA3F5; text-decoration: none; transition: color 0.3s ease;">
+            🔄 Forgot your password?
+        </a>
+    </div>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background: rgba(68, 101, 181, 0.2); border-radius: 8px; border: 1px solid rgba(140, 163, 245, 0.3);">
+        <p style="font-size: 0.9rem; color: #C4ABF5; margin: 0;">
+            <strong>Demo Credentials:</strong><br>
+            Username: <code style="background: rgba(164, 73, 229, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">admin</code><br>
+            Password: <code style="background: rgba(164, 73, 229, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">password123</code>
+        </p>
+    </div>
+</div>
+{% endblock %}

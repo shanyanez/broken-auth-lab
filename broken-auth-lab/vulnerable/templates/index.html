@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Welcome - Broken Auth Lab{% endblock %}
+
+{% block content %}
+<div class="content-block pearl-glow">
+    <h1> Broken Authentication Lab</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #C4ABF5;">
+        A small web application with deliberately weak authentication and session handling vulnerabilities, demonstrate how they can be exploited, and then show the fixes with secure coding practices
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+        <div class="content-block" style="background: rgba(68, 101, 181, 0.4);">
+            <h3>Things you will learn</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(164, 73, 229, 0.1); border-radius: 5px;">Weak password hashing (MD5)</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(164, 73, 229, 0.1); border-radius: 5px;">Predictable session IDs</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(164, 73, 229, 0.1); border-radius: 5px;">Broken access controls</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(164, 73, 229, 0.1); border-radius: 5px;">Password reset vulnerabilities</li>
+            </ul>
+        </div>
+        
+        <div style="background: rgba(126, 106, 220, 0.4); padding: 2rem; border-radius: 20px; border: 2px solid rgba(164, 73, 229, 0.4); backdrop-filter: blur(15px);">
+            <h3>Quick Start</h3>
+            <p style="margin-bottom: 1.5rem; color: #C4ABF5;">Start exploring the application by logging in with the default credentials.</p>
+            <a href="{{ url_for('login') }}" class="btn" style="display: inline-block; text-decoration: none; text-align: center; width: 100%; max-width: 300px;">Begin here</a>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem; color: rgba(196, 171, 245, 0.8); text-align: center;">
+                Default credentials: <code style="background: rgba(164, 73, 229, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">admin</code> / <code style="background: rgba(164, 73, 229, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">password123</code>
+            </p>
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(34, 38, 99, 0.6); text-align: center;">
+        <h3>Note!</h3>
+        <p style="margin-bottom: 1.5rem;">
+            This lab is intentionally vulnerable to help you understand real-world security threats. 
+            Explore, experiment, and learn how to protect against these common vulnerabilities.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('dashboard') }}" class="btn" style="padding: 0.8rem 1.5rem; font-size: 0.9rem; background: rgba(140, 163, 245, 0.3); border: 2px solid rgba(140, 163, 245, 0.5); color: #C4ABF5; text-decoration: none; border-radius: 25px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;">
+                🔓 Session Management
+            </a>
+            <a href="{{ url_for('admin') }}" class="btn" style="padding: 0.8rem 1.5rem; font-size: 0.9rem; background: rgba(140, 163, 245, 0.3); border: 2px solid rgba(140, 163, 245, 0.5); color: #C4ABF5; text-decoration: none; border-radius: 25px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;">
+                🔐 Access Control
+            </a>
+            <a href="{{ url_for('forgot_password') }}" class="btn" style="padding: 0.8rem 1.5rem; font-size: 0.9rem; background: rgba(140, 163, 245, 0.3); border: 2px solid rgba(140, 163, 245, 0.5); color: #C4ABF5; text-decoration: none; border-radius: 25px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;">
+                🔄 Password Reset
+            </a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; color: rgba(196, 171, 245, 0.6); font-style: italic;">
+            You will gain hands-on experience with real vulnerabilities!
+        </p>
+    </div>
+</div>
+{% endblock %}

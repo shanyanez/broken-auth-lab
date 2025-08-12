@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Welcome - Secure Auth Lab{% endblock %}
+
+{% block content %}
+<div class="content-block">
+    <h1>Secure Authentication Lab</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #8b5a8b;">
+        A secure web application demonstrating proper authentication and session handling practices
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+        <div class="content-block" style="background: rgba(181, 148, 208, 0.2);">
+            <h3>What You'll Learn</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(209, 118, 172, 0.1); border-radius: 5px;">Strong password hashing with PBKDF2</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(209, 118, 172, 0.1); border-radius: 5px;">Secure session management</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(209, 118, 172, 0.1); border-radius: 5px;">Proper access controls</li>
+                <li style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(209, 118, 172, 0.1); border-radius: 5px;">Secure password reset</li>
+            </ul>
+        </div>
+        
+        <div style="background: rgba(249, 222, 144, 0.3); padding: 2rem; border-radius: 20px; border: 2px solid rgba(181, 148, 208, 0.4); backdrop-filter: blur(15px);">
+            <h3>Quick Start</h3>
+            <p style="margin-bottom: 1.5rem; color: #8b5a8b;">Start exploring the secure application</p>
+            <a href="{{ url_for('login') }}" class="btn" style="display: inline-block; text-decoration: none; text-align: center; width: 100%; max-width: 300px;">Begin Here</a>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem; color: rgba(139, 90, 139, 0.8); text-align: center;">
+                Default credentials: <code style="background: rgba(181, 148, 208, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">admin</code> / <code style="background: rgba(181, 148, 208, 0.2); padding: 0.2rem 0.4rem; border-radius: 3px;">password123</code>
+            </p>
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(248, 198, 161, 0.3); text-align: center;">
+        <h3>Security Features</h3>
+        <p style="margin-bottom: 1.5rem;">
+            This application demonstrates secure coding practices including strong authentication, 
+            proper access controls, and protection against common web vulnerabilities.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <span style="padding: 0.5rem 1rem; background: rgba(181, 148, 208, 0.2); border-radius: 20px; border: 1px solid rgba(181, 148, 208, 0.3);">Strong Hashing</span>
+            <span style="padding: 0.5rem 1rem; background: rgba(209, 118, 172, 0.2); border-radius: 20px; border: 1px solid rgba(209, 118, 172, 0.3);">Access Control</span>
+            <span style="padding: 0.5rem 1rem; background: rgba(249, 222, 144, 0.2); border-radius: 20px; border: 1px solid rgba(249, 222, 144, 0.3);">Session Security</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

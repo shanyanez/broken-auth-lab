@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="content-block">
+    <h1>Dashboard</h1>
+    <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #8b5a8b;">
+        Welcome to your secure dashboard, {{ user.username }}!
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+        <div class="content-block" style="background: rgba(181, 148, 208, 0.2);">
+            <h3>User Information</h3>
+            <div style="margin: 1rem 0;">
+                <p><strong>Username:</strong> <span style="color: #8b5a8b;">{{ user.username }}</span></p>
+                <p><strong>Email:</strong> <span style="color: #8b5a8b;">{{ user.email }}</span></p>
+                {% if user.is_admin %}
+                    <p><strong>Role:</strong> <span style="color: #d176ac; background: rgba(209, 118, 172, 0.2); padding: 0.2rem 0.5rem; border-radius: 15px;">Administrator</span></p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="content-block" style="background: rgba(249, 222, 144, 0.2);">
+            <h3>Security Status</h3>
+            <div style="margin: 1rem 0;">
+                <p style="color: #8b5a8b; margin-bottom: 1rem;">
+                    <strong>Account Status:</strong> Secure
+                </p>
+                <p style="font-size: 0.9rem; color: rgba(139, 90, 139, 0.8);">
+                    Your account is protected with strong security measures including rate limiting, 
+                    secure session management, and proper access controls.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(248, 198, 161, 0.3); text-align: center;">
+        <h3>Quick Actions</h3>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="{{ url_for('profile') }}" class="btn">View Profile</a>
+            {% if user.is_admin %}
+                <a href="{{ url_for('admin') }}" class="btn">Admin Panel</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(181, 148, 208, 0.1); border: 2px solid rgba(181, 148, 208, 0.3);">
+        <h3>Security Features</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+            <div style="padding: 1rem; background: rgba(209, 118, 172, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Strong Hashing</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">PBKDF2 with SHA256</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(249, 222, 144, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Rate Limiting</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">Prevents brute force</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(248, 198, 161, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Access Control</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">Role-based permissions</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="content-block">
+    <h1>Admin Panel</h1>
+    
+    <div class="content-block" style="background: rgba(181, 148, 208, 0.1); border: 2px solid rgba(181, 148, 208, 0.3); margin-bottom: 2rem;">
+        <h3>Security Notice</h3>
+        <p style="color: #8b5a8b; margin-bottom: 1rem;">
+            <strong>Access Control Working Properly!</strong>
+        </p>
+        <p>
+            Welcome {{ user.username }} - you're accessing this admin panel as an authorized administrator. 
+            This demonstrates proper role-based access control in action.
+        </p>
+    </div>
+    
+    <div class="content-block" style="background: rgba(249, 222, 144, 0.2);">
+        <h3>User Database (Limited View)</h3>
+        <p style="margin-bottom: 1rem; color: #8b5a8b;">
+            This table shows only safe, non-sensitive user information - 
+            demonstrating proper data protection practices!
+        </p>
+        
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Admin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>
+                            {% if u.is_admin %}
+                                <span style="color: #d176ac;">{{ u.username }}</span>
+                            {% else %}
+                                {{ u.username }}
+                            {% endif %}
+                        </td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.is_admin %}
+                                <span style="color: #d176ac; background: rgba(209, 118, 172, 0.2); padding: 0.2rem 0.5rem; border-radius: 15px;">Yes</span>
+                            {% else %}
+                                <span style="color: #8b5a8b; background: rgba(181, 148, 208, 0.2); padding: 0.2rem 0.5rem; border-radius: 15px;">No</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(248, 198, 161, 0.3); text-align: center;">
+        <h3>Security Improvements</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+            <div style="padding: 1rem; background: rgba(181, 148, 208, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Access Control</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">Only admins can access</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(209, 118, 172, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Data Protection</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">No sensitive data exposed</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(249, 222, 144, 0.1); border-radius: 8px;">
+                <strong style="color: #8b5a8b;">Secure Sessions</strong><br>
+                <small style="color: rgba(139, 90, 139, 0.8);">Proper authentication</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

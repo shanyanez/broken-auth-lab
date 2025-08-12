@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="content-block pearl-glow">
+    <h1>Admin Panel</h1>
+    
+    <div class="content-block" style="background: rgba(164, 73, 229, 0.1); border: 2px dashed rgba(164, 73, 229, 0.5); margin-bottom: 2rem;">
+        <h3>Security Warning</h3>
+        <p style="color: #DFAE6A; margin-bottom: 1rem;">
+            <strong>Broken Access Control Detected!</strong>
+        </p>
+        <p>
+            Welcome {{ user.username }} - you're accessing this admin panel as a logged-in user, 
+            but this represents a serious security vulnerability. In a real application, 
+            this would be a major breach!
+        </p>
+    </div>
+    
+    <div class="content-block" style="background: rgba(68, 101, 181, 0.4);">
+        <h3>User Database</h3>
+        <p style="margin-bottom: 1rem; color: #C4ABF5;">
+            This table exposes sensitive user information including MD5 password hashes - 
+            another security vulnerability!
+        </p>
+        
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; background: rgba(34, 38, 99, 0.6); border-radius: 8px; overflow: hidden;">
+                <thead>
+                    <tr style="background: rgba(164, 73, 229, 0.3);">
+                        <th style="padding: 1rem; text-align: left; color: #DFAE6A; border-bottom: 2px solid rgba(164, 73, 229, 0.5);">ID</th>
+                        <th style="padding: 1rem; text-align: left; color: #DFAE6A; border-bottom: 2px solid rgba(164, 73, 229, 0.5);">Username</th>
+                        <th style="padding: 1rem; text-align: left; color: #DFAE6A; border-bottom: 2px solid rgba(164, 73, 229, 0.5);">Email</th>
+                        <th style="padding: 1rem; text-align: left; color: #DFAE6A; border-bottom: 2px solid rgba(164, 73, 229, 0.5);">Admin</th>
+                        <th style="padding: 1rem; text-align: left; color: #DFAE6A; border-bottom: 2px solid rgba(164, 73, 229, 0.5);">MD5 Password Hash</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr style="border-bottom: 1px solid rgba(164, 73, 229, 0.2);">
+                        <td style="padding: 1rem; color: #C4ABF5;">{{ u.id }}</td>
+                        <td style="padding: 1rem; color: #C4ABF5;">
+                            {% if u.is_admin %}
+                                <span style="color: #DFAE6A;">{{ u.username }} ⚡</span>
+                            {% else %}
+                                {{ u.username }}
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1rem; color: #C4ABF5;">{{ u.email }}</td>
+                        <td style="padding: 1rem;">
+                            {% if u.is_admin %}
+                                <span style="color: #DFAE6A; background: rgba(164, 73, 229, 0.2); padding: 0.2rem 0.5rem; border-radius: 15px;">Yes</span>
+                            {% else %}
+                                <span style="color: #C4ABF5; background: rgba(140, 163, 245, 0.2); padding: 0.2rem 0.5rem; border-radius: 15px;">No</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1rem;">
+                            <code style="background: rgba(164, 73, 229, 0.2); padding: 0.3rem 0.5rem; border-radius: 3px; font-size: 0.8rem; color: #C4ABF5; word-break: break-all;">
+                                {{ u.password }}
+                            </code>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="content-block" style="background: rgba(126, 106, 220, 0.4); text-align: center;">
+        <h3>Learning Points</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+            <div style="padding: 1rem; background: rgba(140, 163, 245, 0.2); border-radius: 8px; border: 1px solid rgba(140, 163, 245, 0.3);">
+                <strong style="color: #DFAE6A;">Access Control</strong><br>
+                <small style="color: #C4ABF5;">Any user can access admin functions</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(140, 163, 245, 0.2); border-radius: 8px; border: 1px solid rgba(140, 163, 245, 0.3);">
+                <strong style="color: #DFAE6A;">Weak Hashing</strong><br>
+                <small style="color: #C4ABF5;">MD5 passwords are easily crackable</small>
+            </div>
+            <div style="padding: 1rem; background: rgba(140, 163, 245, 0.2); border-radius: 8px; border: 1px solid rgba(140, 163, 245, 0.3);">
+                <strong style="color: #DFAE6A;">Data Exposure</strong><br>
+                <small style="color: #C4ABF5;">Sensitive data visible to unauthorized users</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
